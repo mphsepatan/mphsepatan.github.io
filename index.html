@@ -474,6 +474,117 @@
     color: white;
   }
 
+  /* ===== KONSUMSI ===== */
+  .konsumsi-table-wrap table {
+    font-size: 14px;
+  }
+  .konsumsi-table-wrap thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .konsumsi-table-wrap tbody td {
+    padding: 0.9rem 1.5rem;
+    border-bottom: 1px solid rgba(233,196,106,0.1);
+    vertical-align: middle;
+  }
+  .konsumsi-table-wrap tbody tr:hover {
+    background: var(--green-light);
+  }
+  .konsumsi-table-wrap tbody tr.row-full {
+    background: #F0FFF4;
+  }
+  .konsumsi-table-wrap tbody tr.row-full:hover {
+    background: #D4EDDA;
+  }
+  .konsumsi-table-wrap tbody tr.row-empty {
+    background: #FFF8F0;
+  }
+  .konsumsi-table-wrap tbody tr.row-empty:hover {
+    background: #FFEDD5;
+  }
+  .konsumsi-table-wrap tbody tr.row-today {
+    background: #FFF8E7;
+    border-left: 4px solid var(--gold);
+  }
+  .konsumsi-table-wrap tbody tr.row-today:hover {
+    background: #FEF3C7;
+  }
+
+  .slot-filled {
+    color: var(--green);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .slot-filled::before {
+    content: "✅";
+    font-size: 14px;
+  }
+  .slot-empty {
+    color: #D4A373;
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .slot-empty::before {
+    content: "⬜";
+    font-size: 14px;
+  }
+  .slot-empty a {
+    color: var(--green);
+    text-decoration: none;
+    font-weight: 500;
+    font-style: normal;
+    margin-left: 4px;
+  }
+  .slot-empty a:hover {
+    text-decoration: underline;
+  }
+  .status-badge-full {
+    background: #D4EDDA;
+    color: #155724;
+    padding: 4px 14px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-block;
+    text-align: center;
+  }
+  .status-badge-empty {
+    background: #FFF3E0;
+    color: #E65100;
+    padding: 4px 14px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-block;
+    text-align: center;
+  }
+  .status-badge-partial {
+    background: #FFF8E7;
+    color: #B8860B;
+    padding: 4px 14px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-block;
+    text-align: center;
+  }
+
+  .filter-btn.active {
+    background: var(--green) !important;
+    color: white !important;
+    border-color: var(--green) !important;
+    box-shadow: 0 4px 12px rgba(45,106,79,0.25) !important;
+  }
+  .filter-btn:hover:not(.active) {
+    border-color: var(--gold);
+    background: var(--gold-light);
+  }
+
   /* FOOTER */
   footer {
     background:var(--green); padding:3rem 0 1.5rem;
@@ -540,6 +651,25 @@
     .pagination { gap:0.3rem; }
     .page-btn { width:32px; height:32px; font-size:12px; }
     .doc-grid { grid-template-columns:1fr; gap:1rem; }
+    .konsumsi-table-wrap table {
+      font-size: 12px;
+    }
+    .konsumsi-table-wrap thead th,
+    .konsumsi-table-wrap tbody td {
+      padding: 0.6rem 0.8rem;
+    }
+    .slot-filled::before,
+    .slot-empty::before {
+      font-size: 12px;
+    }
+    .konsumsi-footer {
+      flex-direction: column;
+      text-align: center;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      font-size: 12px;
+    }
   }
   @media (max-width:400px) {
     .hero-stats { grid-template-columns:1fr 1fr; }
@@ -841,9 +971,9 @@
       <li><a href="#beranda">Beranda</a></li>
       <li><a href="#donasi">Donasi</a></li>
       <li><a href="#donatur">Donatur</a></li>
+      <li><a href="#konsumsi">🍱 Konsumsi</a></li>
       <li><a href="#dokumentasi">Dokumentasi</a></li>
       <li><a href="#tim">Tim</a></li>
-      
     </ul>
     <a href="#donasi" class="nav-cta">Donasi Sekarang</a>
     <button class="nav-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">
@@ -858,6 +988,7 @@
   <a href="#beranda">🏠 Beranda</a>
   <a href="#donasi">💛 Donasi</a>
   <a href="#donatur">📊 Donatur</a>
+  <a href="#konsumsi">🍱 Konsumsi</a>
   <a href="#dokumentasi">📸 Dokumentasi</a>
   <a href="#tim">👥 Tim</a>
   <a href="/quran.html">📖 Quran</a>
@@ -875,6 +1006,7 @@
     <a href="/tahlil-doa.html"><span class="icon">🤲</span> Tahlil & Doa</a>
     <a href="/maulid-barzanji.html"><span class="icon">📜</span> Maulid Barzanji</a>
     <a href="#donasi"><span class="icon">💛</span> Donasi</a>
+    <a href="#konsumsi"><span class="icon">🍱</span> Konsumsi</a>
     <a href="#dokumentasi"><span class="icon">📸</span> Dokumentasi</a>
   </div>
 </div>
@@ -938,11 +1070,6 @@
         📋 Lihat Semua Jadwal Pengajian
         <span class="badge-count" id="jadwal-count">0</span>
       </button>
-    </div>
-
-    <!-- Status Update -->
-    <div style="text-align: center; margin-top: 0.8rem; font-size: 12px; color: #a0b8a8;">
-      <!-- <span id="p-status">📋 Data dari Google Sheets (Jadwal)</span> -->
     </div>
   </div>
 </section>
@@ -1018,7 +1145,81 @@
   </div>
 </section>
 
-<!-- DONATUR (dengan JENIS & format tanggal Indonesia) -->
+<!-- ===== JADWAL KONSUMSI ===== -->
+<section id="konsumsi" style="background: var(--cream-dark); padding: 4rem 0;">
+  <div class="container">
+    <div class="animate-in">
+      <div class="section-label">🍱 Sedekah Jariyah</div>
+      <h2 class="section-title">Jadwal Konsumsi Pembangunan</h2>
+      <div class="divider"></div>
+      <p class="section-sub">
+        Berikan sedekah berupa konsumsi untuk para pekerja pembangunan Musholla An-Nur. 
+        Setiap hari tersedia <strong>2 slot</strong> untuk 2 orang/keluarga.
+        <br><br>
+        📅 <strong>Periode: September – November 2026</strong>
+      </p>
+    </div>
+
+    <!-- Filter Bulan -->
+    <div class="konsumsi-filter animate-in" style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 1.5rem 0 2rem; justify-content: center;">
+      <button class="filter-btn active" data-bulan="9" onclick="filterKonsumsi(9)" style="background: var(--green); color: white; border: none; padding: 10px 28px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(45,106,79,0.25);">
+        📅 September
+      </button>
+      <button class="filter-btn" data-bulan="10" onclick="filterKonsumsi(10)" style="background: white; color: var(--text); border: 1px solid var(--border); padding: 10px 28px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s;">
+        📅 Oktober
+      </button>
+      <button class="filter-btn" data-bulan="11" onclick="filterKonsumsi(11)" style="background: white; color: var(--text); border: 1px solid var(--border); padding: 10px 28px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s;">
+        📅 November
+      </button>
+    </div>
+
+    <!-- Tabel Konsumsi -->
+    <div class="konsumsi-table-wrap animate-in" style="background: white; border-radius: 24px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow);">
+      <div style="overflow-x: auto;">
+        <table id="konsumsi-table" style="width: 100%; border-collapse: collapse; min-width: 600px;">
+          <thead>
+            <tr style="background: var(--green);">
+              <th style="color: var(--gold); padding: 1rem 1.5rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; width: 80px;">No</th>
+              <th style="color: var(--gold); padding: 1rem 1.5rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Tanggal</th>
+              <th style="color: var(--gold); padding: 1rem 1.5rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Hari</th>
+              <th style="color: var(--gold); padding: 1rem 1.5rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Slot 1</th>
+              <th style="color: var(--gold); padding: 1rem 1.5rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Slot 2</th>
+              <th style="color: var(--gold); padding: 1rem 1.5rem; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="konsumsi-tbody">
+            <!-- Akan diisi oleh JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Info & CTA -->
+    <div class="konsumsi-footer animate-in" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.5rem; padding: 1.2rem 1.5rem; background: var(--green-light); border-radius: 16px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 2rem;">📋</span>
+        <div>
+          <div style="font-weight: 600; color: var(--green); font-size: 14px;">Total Slot Terisi: <span id="total-terisi">0</span> / <span id="total-slot">0</span></div>
+          <div style="font-size: 12px; color: var(--text-muted);">Format: Nama — Blok/No. Rumah</div>
+        </div>
+      </div>
+      <a href="https://wa.me/6281219041850?text=Assalamu'alaikum%20Bapak/Ibu%20DKM%2C%20saya%20ingin%20mendaftar%20untuk%20konsumsi%20pembangunan%20Musholla%20An-Nur.%20Berikut%20data%20saya%3A%0A%0ANama%3A%20...%0ABlok%2FNo.%20Rumah%3A%20...%0ATanggal%20yang%20diinginkan%3A%20..." target="_blank" class="btn-primary" style="padding: 12px 28px; font-size: 14px;">
+        💬 Daftar via WhatsApp
+      </a>
+    </div>
+
+    <!-- Catatan -->
+    <div class="animate-in" style="margin-top: 1.5rem; padding: 1rem 1.5rem; background: #FFF8E7; border-radius: 16px; border-left: 4px solid var(--gold);">
+      <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
+        💡 <strong>Catatan:</strong> Setiap tanggal diisi oleh <strong>2 orang/keluarga</strong>. 
+        Silakan hubungi tim kami untuk mendaftar atau mengubah jadwal. 
+        Semoga menjadi amal jariyah yang terus mengalir pahalanya. 🤲
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- DONATUR -->
 <section id="donatur">
   <div class="container">
     <div class="animate-in">
@@ -1119,6 +1320,7 @@
       <a href="#beranda">Beranda</a>
       <a href="#donasi">Cara Berdonasi</a>
       <a href="#donatur">Daftar Donatur</a>
+      <a href="#konsumsi">Jadwal Konsumsi</a>
       <a href="#dokumentasi">Dokumentasi</a>
       <a href="#tim">Struktur Organisasi</a>
     </div>
@@ -1151,14 +1353,18 @@
 const SPREADSHEET_ID = '1rt46OlhUWLQuNgNMBx9jmMpXWYr7iiw1A4PS80j_qiY';
 const GH_RAW = 'https://raw.githubusercontent.com/mphsepatan/mphsepatan.github.io/refs/heads/main/';
 
-let allTransactions = []; // SEMUA transaksi (Masuk + Keluar)
+let allTransactions = [];
 let filtered = [];
 let currentPage = 1;
 const perPage = 10;
 
-// Variabel untuk jadwal
-let allJadwal = []; // Semua data jadwal dari sheet
-let upcomingJadwal = []; // Jadwal yang akan datang
+let allJadwal = [];
+let upcomingJadwal = [];
+
+// =============================================
+// DATA KONSUMSI
+// =============================================
+const konsumsiData = {};
 
 // =============================================
 // MOBILE MENU TOGGLE
@@ -1171,7 +1377,6 @@ function toggleMobileMenu() {
   document.body.style.overflow = isOpen ? 'hidden' : '';
 }
 
-// Tutup mobile menu saat klik link
 document.querySelectorAll('#mobileMenu a').forEach(link => {
   link.addEventListener('click', () => {
     if (window.innerWidth <= 900) {
@@ -1180,7 +1385,6 @@ document.querySelectorAll('#mobileMenu a').forEach(link => {
   });
 });
 
-// Tutup saat resize ke desktop
 window.addEventListener('resize', () => {
   if (window.innerWidth > 900) {
     document.getElementById('mobileMenu').classList.remove('active');
@@ -1193,51 +1397,28 @@ window.addEventListener('resize', () => {
 // FUNGSI UTAMA
 // =============================================
 
-// Format tanggal Indonesia (11 Januari 2026)
 function formatTanggalIndonesia(value) {
-
   if (!value) return '—';
-
   let date;
-
-  // Kalau format Google Sheets Date(...)
   if (typeof value === 'string' && value.includes('Date(')) {
-
     const nums = value.match(/\d+/g);
-
     if (nums && nums.length >= 3) {
-      date = new Date(
-        nums[0],
-        nums[1],
-        nums[2]
-      );
+      date = new Date(nums[0], nums[1], nums[2]);
     }
-
   }
-
-  // Kalau format biasa
   if (!date) {
     date = new Date(value);
   }
-
-  // Kalau invalid coba parse DD/MM/YYYY
   if (isNaN(date)) {
-
     const parts = String(value).split('/');
-
     if (parts.length === 3) {
-
       const day = parseInt(parts[0]);
       const month = parseInt(parts[1]) - 1;
       const year = parseInt(parts[2]);
-
       date = new Date(year, month, day);
     }
   }
-
-  // Fallback
   if (isNaN(date)) return value;
-
   return date.toLocaleDateString('id-ID', {
     day: 'numeric',
     month: 'long',
@@ -1260,7 +1441,6 @@ function fetchData() {
       const cols = json.table.cols.map(c => (c.label || '').toLowerCase().trim());
       const rows = json.table.rows || [];
       
-      // Cari index kolom
       const iJenis = cols.findIndex(c => c.includes('jenis'));
       const iSumber = cols.findIndex(c => c.includes('sumber') || c.includes('nama') || c.includes('donatur'));
       const iBlok = cols.findIndex(c => c.includes('blok') || c.includes('rumah'));
@@ -1274,7 +1454,6 @@ function fetchData() {
       allTransactions = rows.map((row, ri) => {
         const c = row.c || [];
         const jenisRaw = getVal(c, iJenis).toLowerCase();
-        // Deteksi jenis: "masuk" atau "keluar"
         let jenis = '';
         if (jenisRaw.includes('masuk') || jenisRaw === '' || jenisRaw === 'in') jenis = 'Masuk';
         else if (jenisRaw.includes('keluar') || jenisRaw === 'out') jenis = 'Keluar';
@@ -1294,8 +1473,7 @@ function fetchData() {
         };
       }).filter(r => r.jumlah > 0 || (r.jenis === 'Keluar' && r.jumlah === 0 ? false : true));
       
-      // Urutkan berdasarkan tanggal (descending) atau index
-      allTransactions.reverse(); // biar yang terbaru di atas
+      allTransactions.reverse();
       filtered = [...allTransactions];
       renderTable();
       updateStats();
@@ -1329,7 +1507,6 @@ function renderTable() {
     const nominalClass = isKeluar ? 'nominal-keluar' : 'nominal-masuk';
     const nominalDisplay = isKeluar ? `- ${fmtRupiah(t.jumlah)}` : fmtRupiah(t.jumlah);
     
-    // Anonimisasi untuk Hamba Allah
     const isAnon = t.sumber.toLowerCase().includes('ha ') || t.sumber.toLowerCase().startsWith('ha(');
     const displaySumber = isAnon ? `<em style="color:var(--text-muted);">Hamba Allah</em><br><small style="font-size:11px;">${t.sumber}</small>` : t.sumber;
     
@@ -1369,60 +1546,24 @@ function filterDonatur() {
   currentPage = 1;
   renderTable();
 }
+
 function updateStats() {
+  const pemasukan = allTransactions.find(t => t.sumber.toLowerCase() === 'pemasukan');
+  const pengeluaran = allTransactions.find(t => t.sumber.toLowerCase() === 'pengeluaran');
+  const saldo = allTransactions.find(t => t.sumber.toLowerCase() === 'sisa saldo');
 
-  // Cari data berdasarkan field "Sumber Dana"
-  const pemasukan = allTransactions.find(
-    t => t.sumber.toLowerCase() === 'pemasukan'
-  );
-
-  const pengeluaran = allTransactions.find(
-    t => t.sumber.toLowerCase() === 'pengeluaran'
-  );
-
-  const saldo = allTransactions.find(
-    t => t.sumber.toLowerCase() === 'sisa saldo'
-  );
-
-  // Ambil nominal
   const totalMasuk = pemasukan ? pemasukan.jumlah : 0;
   const totalKeluar = pengeluaran ? pengeluaran.jumlah : 0;
   const totalSaldo = saldo ? saldo.jumlah : 0;
 
-  // Progress
-  const pct = Math.min(
-    Math.round((totalMasuk / 250000000) * 100),
-    100
-  );
+  document.getElementById('stat-masuk').textContent = fmtRupiah(totalMasuk);
+  document.getElementById('stat-keluar').textContent = fmtRupiah(totalKeluar);
+  document.getElementById('stat-saldo').textContent = fmtRupiah(totalSaldo);
 
-  // Update Hero
-  document.getElementById('stat-masuk').textContent =
-    fmtRupiah(totalMasuk);
-
-  document.getElementById('stat-keluar').textContent =
-    fmtRupiah(totalKeluar);
-
-  document.getElementById('stat-saldo').textContent =
-    fmtRupiah(totalSaldo);
-
-  // Jumlah transaksi masuk biasa
-  const transaksiMasuk = allTransactions.filter(
-    t => t.jenis === 'Masuk'
-  );
-
-  document.getElementById('stat-donatur').textContent =
-    transaksiMasuk.length + ' transaksi';
-
-  // Progress bar
-  document.getElementById('progress-fill').style.width =
-    pct + '%';
-
-  document.getElementById('progress-pct').textContent =
-    pct + '%';
-
-  document.getElementById('progress-label-kiri').textContent =
-    'Terkumpul: ' + fmtRupiah(totalMasuk);
+  const transaksiMasuk = allTransactions.filter(t => t.jenis === 'Masuk');
+  document.getElementById('stat-donatur').textContent = transaksiMasuk.length + ' transaksi';
 }
+
 function copyRek() { 
   navigator.clipboard.writeText('00043-01-88-000897-7').then(() => {
     let btn = document.querySelector('.copy-btn'); 
@@ -1506,12 +1647,10 @@ function closeJadwalModal() {
   document.body.style.overflow = '';
 }
 
-// Tutup modal saat klik overlay
 document.getElementById('jadwalModal').addEventListener('click', function(e) {
   if (e.target === this) closeJadwalModal();
 });
 
-// Tutup modal dengan ESC
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') closeJadwalModal();
 });
@@ -1532,7 +1671,6 @@ function renderJadwalModal() {
     return;
   }
   
-  // Urutkan berdasarkan tanggal (terlama ke terbaru)
   const sorted = [...allJadwal].sort((a, b) => {
     if (!a.tanggalObj || !b.tanggalObj) return 0;
     return a.tanggalObj - b.tanggalObj;
@@ -1562,7 +1700,6 @@ function renderJadwalModal() {
       badgeClass = 'past';
     }
     
-    // Rangkaian
     const items = j.rangkaian ? j.rangkaian.split('→').map(s => s.trim()).filter(s => s) : ['Yasin', 'Tahlil', 'Barzanji', 'Doa'];
     
     html += `
@@ -1591,15 +1728,10 @@ function renderJadwalModal() {
   });
   
   container.innerHTML = html;
-  
-  // Update counter di tombol
-  const count = allJadwal.length;
-  document.getElementById('jadwal-count').textContent = count;
+  document.getElementById('jadwal-count').textContent = allJadwal.length;
 }
 
-// =============================================
-// AMBIL DATA PENGAJIAN DARI GOOGLE SHEETS (SHEET: Jadwal)
-// =============================================
+// ===== PENGAJIAN =====
 function fetchPengajian() {
   const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?sheet=Jadwal&tqx=out:json`;
   
@@ -1610,23 +1742,19 @@ function fetchPengajian() {
       const rows = json.table.rows || [];
       
       if (rows.length === 0) {
-        console.warn('Sheet Jadwal kosong, pakai data default.');
         showDefaultJadwal();
         return;
       }
       
-      // Ambil header untuk mapping
       const cols = json.table.cols || [];
       const colLabels = cols.map(c => (c.label || '').toLowerCase().trim());
       
-      // Cari index kolom
       const idxHari = colLabels.findIndex(c => c.includes('hari'));
       const idxTanggal = colLabels.findIndex(c => c.includes('tanggal') || c.includes('tgl'));
       const idxWaktu = colLabels.findIndex(c => c.includes('waktu') || c.includes('jam'));
       const idxTempat = colLabels.findIndex(c => c.includes('tempat') || c.includes('lokasi'));
       const idxRangkaian = colLabels.findIndex(c => c.includes('rangkaian') || c.includes('acara'));
       
-      // Parse semua data
       const jadwalList = [];
       const today = new Date();
       today.setHours(0, 0, 0, 0);
@@ -1641,29 +1769,23 @@ function fetchPengajian() {
         const tempat = getVal(idxTempat) || 'Blok G2/2 · MPHS Sepatan';
         const rangkaian = getVal(idxRangkaian) || 'Yasin → Tahlil → Barzanji → Doa';
         
-        // ========== PARSE TANGGAL ==========
         let tanggalObj = null;
         let displayDate = '';
         const rawTanggal = getRaw(idxTanggal);
         
         if (rawTanggal !== null && rawTanggal !== undefined) {
-          // CASE 1: Format Date(2026,6,30) dari Google Sheets
           if (typeof rawTanggal === 'string' && rawTanggal.includes('Date(')) {
             const nums = rawTanggal.match(/\d+/g);
             if (nums && nums.length >= 3) {
               const year = parseInt(nums[0]);
-              const month = parseInt(nums[1]); // Google Sheets: 0=Januari
+              const month = parseInt(nums[1]);
               const day = parseInt(nums[2]);
               tanggalObj = new Date(year, month, day);
             }
-          }
-          // CASE 2: Format angka timestamp
-          else if (typeof rawTanggal === 'number') {
+          } else if (typeof rawTanggal === 'number') {
             const epoch = new Date(1899, 11, 30);
             tanggalObj = new Date(epoch.getTime() + rawTanggal * 86400000);
-          }
-          // CASE 3: Format string biasa
-          else if (typeof rawTanggal === 'string') {
+          } else if (typeof rawTanggal === 'string') {
             const parts = rawTanggal.split(/[\/\-]/);
             if (parts.length === 3) {
               const day = parseInt(parts[0]);
@@ -1679,7 +1801,6 @@ function fetchPengajian() {
           }
         }
         
-        // Jika masih gagal, coba dari getVal (string)
         if (!tanggalObj || isNaN(tanggalObj)) {
           const strVal = getVal(idxTanggal);
           if (strVal) {
@@ -1700,7 +1821,6 @@ function fetchPengajian() {
           }
         }
         
-        // Format display tanggal
         if (tanggalObj && !isNaN(tanggalObj)) {
           displayDate = tanggalObj.toLocaleDateString('id-ID', {
             day: 'numeric',
@@ -1711,7 +1831,6 @@ function fetchPengajian() {
           displayDate = getVal(idxTanggal) || '—';
         }
         
-        // Hitung selisih hari
         let daysDiff = Infinity;
         if (tanggalObj && !isNaN(tanggalObj)) {
           const compareDate = new Date(tanggalObj);
@@ -1731,17 +1850,10 @@ function fetchPengajian() {
         });
       });
       
-      // Simpan semua data untuk modal
       allJadwal = jadwalList;
-      
-      // Filter: hanya yang akan datang (daysDiff >= 0)
       const upcoming = jadwalList.filter(j => j.daysDiff >= 0);
       upcomingJadwal = upcoming;
-      
-      // Urutkan berdasarkan tanggal terdekat
       upcoming.sort((a, b) => a.daysDiff - b.daysDiff);
-      
-      // Ambil 3 teratas
       const top3 = upcoming.slice(0, 3);
       
       if (top3.length === 0) {
@@ -1750,16 +1862,11 @@ function fetchPengajian() {
       }
       
       renderJadwalCards(top3);
-      document.getElementById('p-status');
-      
-      // Update counter di tombol
       document.getElementById('jadwal-count').textContent = allJadwal.length;
-      
     })
     .catch(err => {
       console.error('Gagal memuat data pengajian:', err);
       showDefaultJadwal();
-      document.getElementById('p-status').textContent = '⚠️ Gagal memuat data. Gunakan data default.';
     });
 }
 
@@ -1767,7 +1874,6 @@ function renderJadwalCards(jadwalList) {
   const grid = document.getElementById('pengajian-grid');
   
   grid.innerHTML = jadwalList.map((j, index) => {
-    // Tentukan label
     let label = '';
     let labelColor = '#2d6a4f';
     if (j.daysDiff === 0) {
@@ -1784,7 +1890,6 @@ function renderJadwalCards(jadwalList) {
       labelColor = '#6B8A7A';
     }
     
-    // Parse rangkaian
     const items = j.rangkaian.split('→').map(s => s.trim()).filter(s => s);
     
     return `
@@ -1852,12 +1957,9 @@ function showDefaultJadwal() {
     return { ...j, daysDiff: diff };
   });
   
-  // Simpan sebagai allJadwal juga
   allJadwal = jadwalWithDiff;
   upcomingJadwal = jadwalWithDiff.filter(j => j.daysDiff >= 0);
-  
   renderJadwalCards(jadwalWithDiff);
-  document.getElementById('p-status').textContent = '📋 Menampilkan data default';
   document.getElementById('jadwal-count').textContent = allJadwal.length;
 }
 
@@ -1868,12 +1970,180 @@ function ingatkanJadwal(hari, tanggal, waktu) {
 📍 Tempat: Blok G2/2 · MPHS Sepatan
 
 Semoga Allah memudahkan kita untuk hadir. Aamiin.`;
-  
   window.open(`https://wa.me/6281219041850?text=${encodeURIComponent(pesan)}`, '_blank');
 }
 
-window.addEventListener('load', () => { loadGallery(); fetchData(); fetchPengajian(); });
+// ===== KONSUMSI =====
+function generateKonsumsiData() {
+  const startDate = new Date(2026, 8, 1);
+  const endDate = new Date(2026, 10, 30);
+  
+  let current = new Date(startDate);
+  while (current <= endDate) {
+    const key = current.toISOString().split('T')[0];
+    if (!konsumsiData[key]) {
+      konsumsiData[key] = { slot1: '', slot2: '' };
+    }
+    current.setDate(current.getDate() + 1);
+  }
+}
 
+function fetchKonsumsi() {
+  const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?sheet=Konsumsi&tqx=out:json`;
+  
+  fetch(url)
+    .then(r => r.text())
+    .then(raw => {
+      try {
+        const json = JSON.parse(raw.replace(/^[^(]+\(|\);?\s*$/g, ''));
+        const rows = json.table.rows || [];
+        
+        if (rows.length > 0) {
+          const cols = json.table.cols.map(c => (c.label || '').toLowerCase().trim());
+          const idxTgl = cols.findIndex(c => c.includes('tanggal'));
+          const idxSlot1 = cols.findIndex(c => c.includes('slot1') || c.includes('1'));
+          const idxSlot2 = cols.findIndex(c => c.includes('slot2') || c.includes('2'));
+          
+          rows.forEach(row => {
+            const c = row.c || [];
+            const getVal = (idx) => idx >= 0 && idx < c.length && c[idx] ? String(c[idx].v || '').trim() : '';
+            
+            const tgl = getVal(idxTgl);
+            const slot1 = getVal(idxSlot1);
+            const slot2 = getVal(idxSlot2);
+            
+            if (tgl) {
+              let dateStr = tgl;
+              if (tgl.includes('Date(')) {
+                const nums = tgl.match(/\d+/g);
+                if (nums && nums.length >= 3) {
+                  const d = new Date(parseInt(nums[0]), parseInt(nums[1]), parseInt(nums[2]));
+                  dateStr = d.toISOString().split('T')[0];
+                }
+              } else {
+                const d = new Date(tgl);
+                if (!isNaN(d)) {
+                  dateStr = d.toISOString().split('T')[0];
+                }
+              }
+              konsumsiData[dateStr] = { slot1, slot2 };
+            }
+          });
+        }
+        
+        generateKonsumsiData();
+        renderKonsumsi(9);
+      } catch(e) {
+        generateKonsumsiData();
+        renderKonsumsi(9);
+      }
+    })
+    .catch(err => {
+      generateKonsumsiData();
+      renderKonsumsi(9);
+    });
+}
+
+function renderKonsumsi(bulan) {
+  const tbody = document.getElementById('konsumsi-tbody');
+  const today = new Date().toISOString().split('T')[0];
+  
+  const monthStr = String(bulan).padStart(2, '0');
+  const dates = Object.keys(konsumsiData)
+    .filter(key => key.startsWith(`2026-${monthStr}`))
+    .sort();
+  
+  if (dates.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--text-muted);">
+      Tidak ada data untuk bulan ini
+    </td></tr>`;
+    return;
+  }
+  
+  let html = '';
+  let totalTerisi = 0;
+  let totalSlot = dates.length * 2;
+  
+  const dayNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  
+  dates.forEach((key, index) => {
+    const data = konsumsiData[key] || { slot1: '', slot2: '' };
+    const d = new Date(key + 'T00:00:00');
+    const dayName = dayNames[d.getDay()];
+    const dateStr = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    
+    const slot1 = data.slot1 || '';
+    const slot2 = data.slot2 || '';
+    const isFull = slot1 && slot2;
+    const isEmpty = !slot1 && !slot2;
+    const isPartial = (slot1 && !slot2) || (!slot1 && slot2);
+    const isToday = key === today;
+    
+    if (slot1) totalTerisi++;
+    if (slot2) totalTerisi++;
+    
+    const rowClass = isToday ? 'row-today' : (isFull ? 'row-full' : 'row-empty');
+    
+    const slot1Display = slot1 
+      ? `<span class="slot-filled">${slot1}</span>`
+      : `<span class="slot-empty">Kosong <a href="https://wa.me/6281219041850?text=Assalamu'alaikum%2C%20saya%20ingin%20mendaftar%20slot%201%20untuk%20tanggal%20${key}" target="_blank">daftar</a></span>`;
+    
+    const slot2Display = slot2 
+      ? `<span class="slot-filled">${slot2}</span>`
+      : `<span class="slot-empty">Kosong <a href="https://wa.me/6281219041850?text=Assalamu'alaikum%2C%20saya%20ingin%20mendaftar%20slot%202%20untuk%20tanggal%20${key}" target="_blank">daftar</a></span>`;
+    
+    let statusBadge = '';
+    if (isFull) {
+      statusBadge = `<span class="status-badge-full">✅ Terisi</span>`;
+    } else if (isEmpty) {
+      statusBadge = `<span class="status-badge-empty">⬜ Kosong</span>`;
+    } else {
+      statusBadge = `<span class="status-badge-partial">🟡 1 Slot</span>`;
+    }
+    
+    html += `
+      <tr class="${rowClass}">
+        <td style="font-weight:600;color:var(--text-muted);">${index + 1}</td>
+        <td><strong>${dateStr}</strong>${isToday ? ' <span style="background:var(--gold);color:white;padding:2px 12px;border-radius:12px;font-size:10px;font-weight:700;">HARI INI</span>' : ''}</td>
+        <td style="color:var(--text-muted);">${dayName}</td>
+        <td>${slot1Display}</td>
+        <td>${slot2Display}</td>
+        <td style="text-align:center;">${statusBadge}</td>
+      </tr>
+    `;
+  });
+  
+  tbody.innerHTML = html;
+  document.getElementById('total-terisi').textContent = totalTerisi;
+  document.getElementById('total-slot').textContent = totalSlot;
+}
+
+function filterKonsumsi(bulan) {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.classList.remove('active');
+    btn.style.background = 'white';
+    btn.style.color = 'var(--text)';
+    btn.style.border = '1px solid var(--border)';
+    btn.style.boxShadow = 'none';
+  });
+  const activeBtn = document.querySelector(`.filter-btn[data-bulan="${bulan}"]`);
+  if (activeBtn) {
+    activeBtn.classList.add('active');
+    activeBtn.style.background = 'var(--green)';
+    activeBtn.style.color = 'white';
+    activeBtn.style.border = 'none';
+    activeBtn.style.boxShadow = '0 4px 12px rgba(45,106,79,0.25)';
+  }
+  renderKonsumsi(bulan);
+}
+
+// ===== LOAD =====
+window.addEventListener('load', () => { 
+  loadGallery(); 
+  fetchData(); 
+  fetchPengajian(); 
+  fetchKonsumsi(); 
+});
 </script>
 </body>
 </html>
