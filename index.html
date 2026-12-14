@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Musholla An-Nur MPHS — Donasi & Pembangunan Musholla Perumahan Mutiara Puri Harmoni Sepatan</title>
 <!-- ===== SEO & META TAGS ===== -->
-<!-- Primary Meta Tags -->
 <meta name="title" content="Musholla An-Nur MPHS — Pembangunan Musholla Perumahan Mutiara Puri Harmoni Sepatan">
 <meta name="description" content="Musholla An-Nur MPHS adalah musholla yang dibangun untuk warga Perumahan Mutiara Puri Harmoni Sepatan. Donasi, infaq, dan sedekah untuk pembangunan tempat ibadah yang berkah.">
 <meta name="keywords" content="Musholla An-Nur, MPHS, Mutiara Puri Harmoni Sepatan, pembangunan musholla, donasi musholla, infaq, sedekah, pengajian, tahlil, maulid barzanji, DKM An-Nur, Tangerang, Banten">
@@ -41,7 +40,6 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-GHBLKDEWBE');
 </script>
 
@@ -117,10 +115,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-<!-- Verification (opsional, untuk Google Search Console) -->
-<!-- <meta name="google-site-verification" content="KODE_VERIFIKASI_ANDA" /> -->
-
-<!-- Anti-duplicate & language -->
 <meta name="language" content="id">
 <meta http-equiv="Content-Language" content="id">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -313,7 +307,7 @@
   .cara-donasi h4 { color:var(--green); font-size:14px; font-weight:700; margin-bottom:1rem; }
   .cara-donasi ol { padding-left:1.2rem; color:var(--text-muted); font-size:13px; line-height:2; }
 
-  /* DONATUR - TABEL DENGAN JENIS MASUK/KELUAR */
+  /* DONATUR */
   #donatur { background:var(--cream-dark); }
   .donatur-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:2rem; flex-wrap:wrap; gap:1rem; }
   .donatur-search {
@@ -474,7 +468,7 @@
     color: white;
   }
 
-  /* ===== KONSUMSI ===== */
+  /* ===== JADWAL IMAM ===== */
   .konsumsi-table-wrap table {
     font-size: 14px;
   }
@@ -484,24 +478,12 @@
     z-index: 2;
   }
   .konsumsi-table-wrap tbody td {
-    padding: 0.9rem 1.5rem;
+    padding: 0.9rem 1.2rem;
     border-bottom: 1px solid rgba(233,196,106,0.1);
     vertical-align: middle;
   }
   .konsumsi-table-wrap tbody tr:hover {
     background: var(--green-light);
-  }
-  .konsumsi-table-wrap tbody tr.row-full {
-    background: #F0FFF4;
-  }
-  .konsumsi-table-wrap tbody tr.row-full:hover {
-    background: #D4EDDA;
-  }
-  .konsumsi-table-wrap tbody tr.row-empty {
-    background: #FFF8F0;
-  }
-  .konsumsi-table-wrap tbody tr.row-empty:hover {
-    background: #FFEDD5;
   }
   .konsumsi-table-wrap tbody tr.row-today {
     background: #FFF8E7;
@@ -519,59 +501,8 @@
     gap: 4px;
   }
   .slot-filled::before {
-    content: "✅";
-    font-size: 14px;
-  }
-  .slot-empty {
-    color: #D4A373;
-    font-style: italic;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .slot-empty::before {
-    content: "⬜";
-    font-size: 14px;
-  }
-  .slot-empty a {
-    color: var(--green);
-    text-decoration: none;
-    font-weight: 500;
-    font-style: normal;
-    margin-left: 4px;
-  }
-  .slot-empty a:hover {
-    text-decoration: underline;
-  }
-  .status-badge-full {
-    background: #D4EDDA;
-    color: #155724;
-    padding: 4px 14px;
-    border-radius: 100px;
-    font-size: 11px;
-    font-weight: 700;
-    display: inline-block;
-    text-align: center;
-  }
-  .status-badge-empty {
-    background: #FFF3E0;
-    color: #E65100;
-    padding: 4px 14px;
-    border-radius: 100px;
-    font-size: 11px;
-    font-weight: 700;
-    display: inline-block;
-    text-align: center;
-  }
-  .status-badge-partial {
-    background: #FFF8E7;
-    color: #B8860B;
-    padding: 4px 14px;
-    border-radius: 100px;
-    font-size: 11px;
-    font-weight: 700;
-    display: inline-block;
-    text-align: center;
+    content: "🕌";
+    font-size: 12px;
   }
 
   .filter-btn.active {
@@ -651,25 +582,12 @@
     .pagination { gap:0.3rem; }
     .page-btn { width:32px; height:32px; font-size:12px; }
     .doc-grid { grid-template-columns:1fr; gap:1rem; }
-    .konsumsi-table-wrap table {
-      font-size: 12px;
-    }
+    .konsumsi-table-wrap table { font-size: 12px; }
     .konsumsi-table-wrap thead th,
-    .konsumsi-table-wrap tbody td {
-      padding: 0.6rem 0.8rem;
-    }
-    .slot-filled::before,
-    .slot-empty::before {
-      font-size: 12px;
-    }
-    .konsumsi-footer {
-      flex-direction: column;
-      text-align: center;
-    }
-    .filter-btn {
-      padding: 8px 16px;
-      font-size: 12px;
-    }
+    .konsumsi-table-wrap tbody td { padding: 0.6rem 0.8rem; }
+    .slot-filled::before { font-size: 11px; }
+    .konsumsi-footer { flex-direction: column; text-align: center; }
+    .filter-btn { padding: 8px 16px; font-size: 12px; }
   }
   @media (max-width:400px) {
     .hero-stats { grid-template-columns:1fr 1fr; }
@@ -698,11 +616,7 @@
     padding: 2rem;
     overflow-y: auto;
   }
-
-  .modal-overlay.active {
-    display: flex;
-  }
-
+  .modal-overlay.active { display: flex; }
   .modal-content {
     background: var(--cream);
     border-radius: 28px;
@@ -716,12 +630,10 @@
     position: relative;
     animation: modalSlide 0.3s ease;
   }
-
   @keyframes modalSlide {
     from { transform: translateY(30px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
   }
-
   .modal-close {
     position: sticky;
     top: 0;
@@ -740,32 +652,27 @@
     transition: all 0.2s;
     z-index: 10;
   }
-
   .modal-close:hover {
     background: var(--red-soft);
     border-color: var(--red);
     color: var(--red);
   }
-
   .modal-title {
     font-family: 'Playfair Display', serif;
     font-size: 1.8rem;
     color: var(--green);
     margin-bottom: 0.5rem;
   }
-
   .modal-sub {
     color: var(--text-muted);
     font-size: 0.95rem;
     margin-bottom: 1.5rem;
   }
-
   .jadwal-list {
     display: flex;
     flex-direction: column;
     gap: 1rem;
   }
-
   .jadwal-item {
     background: var(--white);
     border-radius: 16px;
@@ -776,12 +683,10 @@
     grid-template-columns: 1fr 1fr;
     gap: 0.5rem 2rem;
   }
-
   .jadwal-item:hover {
     border-color: var(--gold);
     box-shadow: var(--shadow);
   }
-
   .jadwal-item .label {
     font-size: 11px;
     color: var(--text-muted);
@@ -789,27 +694,14 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
-
   .jadwal-item .value {
     font-size: 14px;
     color: var(--text);
     font-weight: 500;
   }
-
-  .jadwal-item .value.status-upcoming {
-    color: var(--green);
-    font-weight: 700;
-  }
-
-  .jadwal-item .value.status-past {
-    color: var(--text-muted);
-  }
-
-  .jadwal-item .value.status-today {
-    color: var(--red);
-    font-weight: 700;
-  }
-
+  .jadwal-item .value.status-upcoming { color: var(--green); font-weight: 700; }
+  .jadwal-item .value.status-past { color: var(--text-muted); }
+  .jadwal-item .value.status-today { color: var(--red); font-weight: 700; }
   .jadwal-item .status-badge {
     display: inline-block;
     padding: 2px 12px;
@@ -818,34 +710,15 @@
     font-weight: 700;
     letter-spacing: 0.03em;
   }
-
-  .jadwal-item .status-badge.upcoming {
-    background: var(--green-light);
-    color: var(--green);
-  }
-
-  .jadwal-item .status-badge.past {
-    background: #f1f3f5;
-    color: #868e96;
-  }
-
-  .jadwal-item .status-badge.today {
-    background: var(--red-soft);
-    color: var(--red);
-  }
-
+  .jadwal-item .status-badge.upcoming { background: var(--green-light); color: var(--green); }
+  .jadwal-item .status-badge.past { background: #f1f3f5; color: #868e96; }
+  .jadwal-item .status-badge.today { background: var(--red-soft); color: var(--red); }
   .jadwal-empty {
     text-align: center;
     padding: 3rem;
     color: var(--text-muted);
   }
-
-  .jadwal-empty .emoji {
-    font-size: 3rem;
-    display: block;
-    margin-bottom: 1rem;
-  }
-
+  .jadwal-empty .emoji { font-size: 3rem; display: block; margin-bottom: 1rem; }
   .view-all-btn {
     margin-top: 1.5rem;
     width: 100%;
@@ -859,13 +732,11 @@
     cursor: pointer;
     transition: all 0.2s;
   }
-
   .view-all-btn:hover {
     background: var(--green-mid);
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(45,106,79,0.25);
   }
-
   .view-all-btn .badge-count {
     background: rgba(255,255,255,0.2);
     padding: 2px 12px;
@@ -873,24 +744,11 @@
     font-size: 12px;
     margin-left: 8px;
   }
-
   @media (max-width: 600px) {
-    .modal-content {
-      padding: 1.2rem;
-      margin: 0.5rem;
-      border-radius: 20px;
-    }
-    .modal-title {
-      font-size: 1.3rem;
-    }
-    .jadwal-item {
-      grid-template-columns: 1fr;
-      gap: 0.2rem;
-      padding: 1rem;
-    }
-    .jadwal-item .value {
-      font-size: 13px;
-    }
+    .modal-content { padding: 1.2rem; margin: 0.5rem; border-radius: 20px; }
+    .modal-title { font-size: 1.3rem; }
+    .jadwal-item { grid-template-columns: 1fr; gap: 0.2rem; padding: 1rem; }
+    .jadwal-item .value { font-size: 13px; }
   }
 
   /* Mobile nav overlay */
@@ -902,9 +760,7 @@
     z-index: 99;
     background: rgba(0,0,0,0.3);
   }
-  .mobile-nav-overlay.active {
-    display: block;
-  }
+  .mobile-nav-overlay.active { display: block; }
   .mobile-nav-menu {
     position: fixed;
     top: 74px;
@@ -919,9 +775,7 @@
     max-height: 80vh;
     overflow-y: auto;
   }
-  .mobile-nav-menu.active {
-    display: block;
-  }
+  .mobile-nav-menu.active { display: block; }
   .mobile-nav-menu a {
     display: flex;
     align-items: center;
@@ -933,12 +787,8 @@
     font-size: 14px;
     font-weight: 500;
   }
-  .mobile-nav-menu a:last-child {
-    border-bottom: none;
-  }
-  .mobile-nav-menu a:hover {
-    color: var(--gold-dark);
-  }
+  .mobile-nav-menu a:last-child { border-bottom: none; }
+  .mobile-nav-menu a:hover { color: var(--gold-dark); }
   .mobile-nav-menu .nav-cta-mobile {
     background: var(--green);
     color: white;
@@ -949,10 +799,7 @@
     margin-top: 8px;
     border-bottom: none;
   }
-  .mobile-nav-menu .nav-cta-mobile:hover {
-    background: var(--green-mid);
-    color: white;
-  }
+  .mobile-nav-menu .nav-cta-mobile:hover { background: var(--green-mid); color: white; }
 </style>
 </head>
 <body>
@@ -971,7 +818,7 @@
       <li><a href="#beranda">Beranda</a></li>
       <li><a href="#donasi">Donasi</a></li>
       <li><a href="#donatur">Donatur</a></li>
-      <li><a href="#konsumsi">🍱 Konsumsi</a></li>
+      <li><a href="#imam">🕌 Jadwal Imam</a></li>
       <li><a href="#dokumentasi">Dokumentasi</a></li>
       <li><a href="#tim">Tim</a></li>
     </ul>
@@ -988,7 +835,7 @@
   <a href="#beranda">🏠 Beranda</a>
   <a href="#donasi">💛 Donasi</a>
   <a href="#donatur">📊 Donatur</a>
-  <a href="#konsumsi">🍱 Konsumsi</a>
+  <a href="#imam">🕌 Jadwal Imam</a>
   <a href="#dokumentasi">📸 Dokumentasi</a>
   <a href="#tim">👥 Tim</a>
   <a href="/quran.html">📖 Quran</a>
@@ -1006,7 +853,7 @@
     <a href="/tahlil-doa.html"><span class="icon">🤲</span> Tahlil & Doa</a>
     <a href="/maulid-barzanji.html"><span class="icon">📜</span> Maulid Barzanji</a>
     <a href="#donasi"><span class="icon">💛</span> Donasi</a>
-    <a href="#konsumsi"><span class="icon">🍱</span> Konsumsi</a>
+    <a href="#imam"><span class="icon">🕌</span> Jadwal Imam</a>
     <a href="#dokumentasi"><span class="icon">📸</span> Dokumentasi</a>
   </div>
 </div>
@@ -1055,16 +902,13 @@
       <p class="section-sub">Tahlil & Pembacaan Maulid Al-Barzanji — Sarana mempererat ukhuwah dan meningkatkan keimanan.</p>
     </div>
 
-    <!-- GRID CARD PENGAJIAN -->
     <div id="pengajian-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
-      <!-- Akan diisi oleh JavaScript -->
       <div style="grid-column: 1/-1; text-align: center; padding: 2rem;">
         <div class="loading-spin" style="margin: 0 auto 1rem;"></div>
         <p style="color: var(--text-muted);">Memuat jadwal pengajian...</p>
       </div>
     </div>
 
-    <!-- Tombol Lihat Semua Jadwal -->
     <div style="text-align: center; margin-top: 1.5rem;">
       <button onclick="openJadwalModal()" class="view-all-btn" id="viewAllBtn">
         📋 Lihat Semua Jadwal Pengajian
@@ -1081,7 +925,6 @@
     <h2 class="modal-title">📋 Semua Jadwal Pengajian</h2>
     <p class="modal-sub">Daftar lengkap jadwal pengajian Malam Jum'at Musholla An-Nur MPHS</p>
     <div id="jadwalModalList" class="jadwal-list">
-      <!-- Akan diisi oleh JavaScript -->
       <div class="jadwal-empty">
         <span class="emoji">📭</span>
         <p>Memuat data jadwal...</p>
@@ -1145,50 +988,51 @@
   </div>
 </section>
 
-<!-- ===== JADWAL KONSUMSI ===== -->
-<section id="konsumsi" style="background: var(--cream-dark); padding: 4rem 0;">
+<!-- ===== JADWAL IMAM SHOLAT 5 WAKTU ===== -->
+<section id="imam" style="background: var(--cream-dark); padding: 4rem 0;">
   <div class="container">
     <div class="animate-in">
-      <div class="section-label">🍱 Sedekah Jariyah</div>
-      <h2 class="section-title">Jadwal Konsumsi Pembangunan</h2>
+      <div class="section-label">🕌 Jadwal Imam</div>
+      <h2 class="section-title">Jadwal Imam Sholat 5 Waktu</h2>
       <div class="divider"></div>
       <p class="section-sub">
-        Berikan sedekah berupa konsumsi untuk para pekerja pembangunan Musholla An-Nur. 
-        Setiap hari tersedia <strong>2 slot</strong> untuk 2 orang/keluarga.
+        Jadwal imam sholat berjamaah di Musholla An-Nur MPHS.
         <br><br>
-        📅 <strong>Periode: September – November 2026</strong>
+        📅 <strong>Periode: mulai 14 Desember 2026</strong>
       </p>
     </div>
 
     <!-- Filter Bulan -->
     <div class="konsumsi-filter animate-in" style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 1.5rem 0 2rem; justify-content: center;">
-      <button class="filter-btn active" data-bulan="9" onclick="filterKonsumsi(9)" style="background: var(--green); color: white; border: none; padding: 10px 28px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(45,106,79,0.25);">
-        📅 September
+      <button class="filter-btn active" data-bulan="12" onclick="filterImam(12)" style="background: var(--green); color: white; border: none; padding: 10px 28px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(45,106,79,0.25);">
+        📅 Desember 2026
       </button>
-      <button class="filter-btn" data-bulan="10" onclick="filterKonsumsi(10)" style="background: white; color: var(--text); border: 1px solid var(--border); padding: 10px 28px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s;">
-        📅 Oktober
+      <button class="filter-btn" data-bulan="1" onclick="filterImam(1)" style="background: white; color: var(--text); border: 1px solid var(--border); padding: 10px 28px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s;">
+        📅 Januari 2027
       </button>
-      <button class="filter-btn" data-bulan="11" onclick="filterKonsumsi(11)" style="background: white; color: var(--text); border: 1px solid var(--border); padding: 10px 28px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s;">
-        📅 November
+      <button class="filter-btn" data-bulan="2" onclick="filterImam(2)" style="background: white; color: var(--text); border: 1px solid var(--border); padding: 10px 28px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s;">
+        📅 Februari 2027
       </button>
     </div>
 
-    <!-- Tabel Konsumsi -->
+    <!-- Tabel Imam -->
     <div class="konsumsi-table-wrap animate-in" style="background: white; border-radius: 24px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow);">
       <div style="overflow-x: auto;">
-        <table id="konsumsi-table" style="width: 100%; border-collapse: collapse; min-width: 600px;">
+        <table id="imam-table" style="width: 100%; border-collapse: collapse; min-width: 760px;">
           <thead>
             <tr style="background: var(--green);">
-              <th style="color: var(--gold); padding: 1rem 1.5rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; width: 80px;">No</th>
-              <th style="color: var(--gold); padding: 1rem 1.5rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Tanggal</th>
-              <th style="color: var(--gold); padding: 1rem 1.5rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Hari</th>
-              <th style="color: var(--gold); padding: 1rem 1.5rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Slot 1</th>
-              <th style="color: var(--gold); padding: 1rem 1.5rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Slot 2</th>
-              <th style="color: var(--gold); padding: 1rem 1.5rem; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Status</th>
+              <th style="color: var(--gold); padding: 1rem 1.2rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; width: 60px;">No</th>
+              <th style="color: var(--gold); padding: 1rem 1.2rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Tanggal</th>
+              <th style="color: var(--gold); padding: 1rem 1.2rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Hari</th>
+              <th style="color: var(--gold); padding: 1rem 1.2rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Subuh</th>
+              <th style="color: var(--gold); padding: 1rem 1.2rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Dzuhur</th>
+              <th style="color: var(--gold); padding: 1rem 1.2rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Ashar</th>
+              <th style="color: var(--gold); padding: 1rem 1.2rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Maghrib</th>
+              <th style="color: var(--gold); padding: 1rem 1.2rem; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Isya</th>
             </tr>
           </thead>
-          <tbody id="konsumsi-tbody">
-            <!-- Akan diisi oleh JavaScript -->
+          <tbody id="imam-tbody">
+            <tr><td colspan="8" style="text-align:center;padding:2rem;"><div class="loading-spin" style="margin:0 auto;"></div><div style="margin-top:10px;">Memuat jadwal imam...</div></td></tr>
           </tbody>
         </table>
       </div>
@@ -1197,23 +1041,23 @@
     <!-- Info & CTA -->
     <div class="konsumsi-footer animate-in" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.5rem; padding: 1.2rem 1.5rem; background: var(--green-light); border-radius: 16px;">
       <div style="display: flex; align-items: center; gap: 12px;">
-        <span style="font-size: 2rem;">📋</span>
+        <span style="font-size: 2rem;">🕌</span>
         <div>
-          <div style="font-weight: 600; color: var(--green); font-size: 14px;">Total Slot Terisi: <span id="total-terisi">0</span> / <span id="total-slot">0</span></div>
-          <div style="font-size: 12px; color: var(--text-muted);">Format: Nama — Blok/No. Rumah</div>
+          <div style="font-weight: 600; color: var(--green); font-size: 14px;">Total Jadwal: <span id="total-imam">0</span> hari</div>
+          <div style="font-size: 12px; color: var(--text-muted);">Jadwal dapat berubah sewaktu-waktu</div>
         </div>
       </div>
-      <a href="https://wa.me/6281219041850?text=Assalamu'alaikum%20Bapak/Ibu%20DKM%2C%20saya%20ingin%20mendaftar%20untuk%20konsumsi%20pembangunan%20Musholla%20An-Nur.%20Berikut%20data%20saya%3A%0A%0ANama%3A%20...%0ABlok%2FNo.%20Rumah%3A%20...%0ATanggal%20yang%20diinginkan%3A%20..." target="_blank" class="btn-primary" style="padding: 12px 28px; font-size: 14px;">
-        💬 Daftar via WhatsApp
+      <a href="https://wa.me/6281219041850?text=Assalamu'alaikum%20Bapak/Ibu%20DKM%2C%20saya%20ingin%20menanyakan%20jadwal%20imam%20sholat%20Musholla%20An-Nur%20MPHS." target="_blank" class="btn-primary" style="padding: 12px 28px; font-size: 14px;">
+        💬 Hubungi DKM
       </a>
     </div>
 
     <!-- Catatan -->
     <div class="animate-in" style="margin-top: 1.5rem; padding: 1rem 1.5rem; background: #FFF8E7; border-radius: 16px; border-left: 4px solid var(--gold);">
       <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
-        💡 <strong>Catatan:</strong> Setiap tanggal diisi oleh <strong>2 orang/keluarga</strong>. 
-        Silakan hubungi tim kami untuk mendaftar atau mengubah jadwal. 
-        Semoga menjadi amal jariyah yang terus mengalir pahalanya. 🤲
+        💡 <strong>Catatan:</strong> Jadwal imam sholat 5 waktu berlaku mulai <strong>14 Desember 2026</strong>.
+        Jika berhalangan hadir, imam pengganti akan diinformasikan melalui grup WhatsApp warga.
+        Semoga Allah menerima amal ibadah kita semua. 🤲
       </p>
     </div>
   </div>
@@ -1294,7 +1138,7 @@
       <div class="tim-card"><div class="tim-avatar">MS</div><div class="tim-name">Muhamad Sukron</div><div class="tim-role">Bendahara</div></div>
     </div>
     <div class="divisi-grid animate-in">
-      <div class="divisi-card"><div class="divisi-title">Dana & Usaha</div><div class="divisi-member"><strong>Abdul Majid</strong> — Koordinator</div><div class="divisi-member">Dodi Prasetianto,M.Ridwansyah ,Andika, Yaya</div></div>
+      <div class="divisi-card"><div class="divisi-title">Dana & Usaha</div><div class="divisi-member"><strong>Abdul Majid</strong> — Koordinator</div><div class="divisi-member">Dodi Prasetianto, M.Ridwansyah, Andika, Yaya</div></div>
       <div class="divisi-card"><div class="divisi-title">Teknis & Lapangan</div><div class="divisi-member"><strong>Rio</strong> — Perencanaan</div><div class="divisi-member"><strong>M. Chairul Anam</strong> — Pelaksana Lapangan</div></div>
       <div class="divisi-card"><div class="divisi-title">Dokumentasi</div><div class="divisi-member"><strong>Marvin Saputra</strong> — Koordinator</div></div>
       <div class="divisi-card"><div class="divisi-title">Humas</div><div class="divisi-member"><strong>Syarifudin</strong> — Koordinator</div><div class="divisi-member">Ari Mulya Desfi</div></div>
@@ -1320,7 +1164,7 @@
       <a href="#beranda">Beranda</a>
       <a href="#donasi">Cara Berdonasi</a>
       <a href="#donatur">Daftar Donatur</a>
-      <a href="#konsumsi">Jadwal Konsumsi</a>
+      <a href="#imam">Jadwal Imam Sholat</a>
       <a href="#dokumentasi">Dokumentasi</a>
       <a href="#tim">Struktur Organisasi</a>
     </div>
@@ -1362,9 +1206,20 @@ let allJadwal = [];
 let upcomingJadwal = [];
 
 // =============================================
-// DATA KONSUMSI
+// DATA JADWAL IMAM SHOLAT 5 WAKTU
 // =============================================
-const konsumsiData = {};
+const imamData = {}; // key: 'YYYY-MM-DD', value: {subuh, dzuhur, ashar, maghrib, isya}
+
+const DEFAULT_IMAM = [
+  'Ust. Ahmad Zaini',
+  'Ust. Wahyudi',
+  'Ust. Suwandi',
+  'Ust. Ade Sukarman',
+  'Ust. Kurniawan',
+  'Ust. Asep',
+  'Ust. M. Ridwanulloh',
+  'Ust. Eko Haryanto'
+];
 
 // =============================================
 // MOBILE MENU TOGGLE
@@ -1894,11 +1749,9 @@ function renderJadwalCards(jadwalList) {
     
     return `
     <div style="background: white; border-radius: 20px; padding: 24px; box-shadow: 0 8px 30px rgba(0,0,0,0.06); border-top: 6px solid #2d6a4f; transition: transform 0.2s; position: relative; overflow: hidden;">
-      
       <div style="position: absolute; top: 12px; right: 12px; background: ${labelColor}; color: white; padding: 4px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.03em;">
         ${label}
       </div>
-      
       <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
         <span style="font-size: 2rem;">${index === 0 ? '🌟' : '🌙'}</span>
         <div>
@@ -1906,7 +1759,6 @@ function renderJadwalCards(jadwalList) {
           <p style="margin: 0; font-size: 11px; color: #6c757d;">📖 Tahlil & Maulid Al-Barzanji</p>
         </div>
       </div>
-      
       <div style="background: #f8f9fa; border-radius: 12px; padding: 14px 16px; margin: 12px 0;">
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px;">
           <p style="margin: 4px 0; font-size: 13px;"><strong>📅 Hari</strong><br><span style="color: #1a3c34; font-weight: 600;">${j.hari}</span></p>
@@ -1915,17 +1767,14 @@ function renderJadwalCards(jadwalList) {
           <p style="margin: 4px 0; font-size: 13px;"><strong>📍 Tempat</strong><br><span style="color: #1a3c34; font-weight: 600; font-size: 12px;">${j.tempat}</span></p>
         </div>
       </div>
-      
       <div style="font-size: 0.85rem; color: #1a3c34; font-weight: 500; margin: 10px 0 0 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center;">
         <span>🎯 Rangkaian:</span>
         ${items.map(item => `<span style="background: #e9f5ee; padding: 2px 12px; border-radius: 20px; font-size: 11px;">${item}</span>`).join(' ')}
       </div>
-      
       <div style="border-top: 1px solid #e9ecef; margin-top: 14px; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
         <span style="font-size: 0.75rem; color: #6c757d;">🌿 DKM AN-NUR MPHS</span>
         <span style="background: #2d6a4f; color: white; padding: 3px 14px; border-radius: 30px; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.05em;">#MPHSMengaji</span>
       </div>
-      
       <button onclick="ingatkanJadwal('${j.hari}', '${j.tanggal}', '${j.waktu}')" style="margin-top: 12px; width: 100%; background: var(--green-light); color: var(--green); border: 1px solid var(--border); padding: 8px; border-radius: 12px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s;">
         🔔 Ingatkan Saya
       </button>
@@ -1973,152 +1822,143 @@ Semoga Allah memudahkan kita untuk hadir. Aamiin.`;
   window.open(`https://wa.me/6281219041850?text=${encodeURIComponent(pesan)}`, '_blank');
 }
 
-// ===== KONSUMSI =====
-function generateKonsumsiData() {
-  const startDate = new Date(2026, 8, 1);
-  const endDate = new Date(2026, 10, 30);
-  
+// ===== JADWAL IMAM SHOLAT 5 WAKTU =====
+function generateImamData() {
+  // Mulai 14 Desember 2026 s/d 28 Februari 2027
+  const startDate = new Date(2026, 11, 14);
+  const endDate = new Date(2027, 1, 28);
+
   let current = new Date(startDate);
+  let idx = 0;
   while (current <= endDate) {
     const key = current.toISOString().split('T')[0];
-    if (!konsumsiData[key]) {
-      konsumsiData[key] = { slot1: '', slot2: '' };
+    if (!imamData[key]) {
+      imamData[key] = {
+        subuh:   DEFAULT_IMAM[idx % DEFAULT_IMAM.length],
+        dzuhur:  DEFAULT_IMAM[(idx + 1) % DEFAULT_IMAM.length],
+        ashar:   DEFAULT_IMAM[(idx + 2) % DEFAULT_IMAM.length],
+        maghrib: DEFAULT_IMAM[(idx + 3) % DEFAULT_IMAM.length],
+        isya:    DEFAULT_IMAM[(idx + 4) % DEFAULT_IMAM.length]
+      };
     }
     current.setDate(current.getDate() + 1);
+    idx++;
   }
 }
 
-function fetchKonsumsi() {
-  const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?sheet=Konsumsi&tqx=out:json`;
-  
+function fetchImam() {
+  const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?sheet=Imam&tqx=out:json`;
+
   fetch(url)
     .then(r => r.text())
     .then(raw => {
       try {
         const json = JSON.parse(raw.replace(/^[^(]+\(|\);?\s*$/g, ''));
         const rows = json.table.rows || [];
-        
+
         if (rows.length > 0) {
           const cols = json.table.cols.map(c => (c.label || '').toLowerCase().trim());
-          const idxTgl = cols.findIndex(c => c.includes('tanggal'));
-          const idxSlot1 = cols.findIndex(c => c.includes('slot1') || c.includes('1'));
-          const idxSlot2 = cols.findIndex(c => c.includes('slot2') || c.includes('2'));
-          
+          const idxTgl = cols.findIndex(c => c.includes('tanggal') || c.includes('tgl'));
+          const idxSubuh = cols.findIndex(c => c.includes('subuh'));
+          const idxDzuhur = cols.findIndex(c => c.includes('dzuhur') || c.includes('zuhur'));
+          const idxAshar = cols.findIndex(c => c.includes('ashar') || c.includes('asar'));
+          const idxMaghrib = cols.findIndex(c => c.includes('maghrib') || c.includes('magrib'));
+          const idxIsya = cols.findIndex(c => c.includes('isya'));
+
           rows.forEach(row => {
             const c = row.c || [];
             const getVal = (idx) => idx >= 0 && idx < c.length && c[idx] ? String(c[idx].v || '').trim() : '';
-            
+
             const tgl = getVal(idxTgl);
-            const slot1 = getVal(idxSlot1);
-            const slot2 = getVal(idxSlot2);
-            
-            if (tgl) {
-              let dateStr = tgl;
-              if (tgl.includes('Date(')) {
-                const nums = tgl.match(/\d+/g);
-                if (nums && nums.length >= 3) {
-                  const d = new Date(parseInt(nums[0]), parseInt(nums[1]), parseInt(nums[2]));
-                  dateStr = d.toISOString().split('T')[0];
-                }
-              } else {
-                const d = new Date(tgl);
-                if (!isNaN(d)) {
-                  dateStr = d.toISOString().split('T')[0];
-                }
+            if (!tgl) return;
+
+            let dateStr = tgl;
+            if (tgl.includes('Date(')) {
+              const nums = tgl.match(/\d+/g);
+              if (nums && nums.length >= 3) {
+                const d = new Date(parseInt(nums[0]), parseInt(nums[1]), parseInt(nums[2]));
+                dateStr = d.toISOString().split('T')[0];
               }
-              konsumsiData[dateStr] = { slot1, slot2 };
+            } else {
+              const d = new Date(tgl);
+              if (!isNaN(d)) dateStr = d.toISOString().split('T')[0];
             }
+
+            imamData[dateStr] = {
+              subuh:   getVal(idxSubuh)   || '—',
+              dzuhur:  getVal(idxDzuhur)  || '—',
+              ashar:   getVal(idxAshar)   || '—',
+              maghrib: getVal(idxMaghrib) || '—',
+              isya:    getVal(idxIsya)    || '—'
+            };
           });
         }
-        
-        generateKonsumsiData();
-        renderKonsumsi(9);
-      } catch(e) {
-        generateKonsumsiData();
-        renderKonsumsi(9);
+
+        generateImamData();
+        renderImam(12);
+      } catch (e) {
+        console.warn('Sheet Imam kosong / gagal, pakai data default:', e);
+        generateImamData();
+        renderImam(12);
       }
     })
     .catch(err => {
-      generateKonsumsiData();
-      renderKonsumsi(9);
+      console.error('Gagal memuat jadwal imam:', err);
+      generateImamData();
+      renderImam(12);
     });
 }
 
-function renderKonsumsi(bulan) {
-  const tbody = document.getElementById('konsumsi-tbody');
+function renderImam(bulan) {
+  const tbody = document.getElementById('imam-tbody');
   const today = new Date().toISOString().split('T')[0];
-  
+
+  const tahunTarget = (bulan === 12) ? 2026 : 2027;
   const monthStr = String(bulan).padStart(2, '0');
-  const dates = Object.keys(konsumsiData)
-    .filter(key => key.startsWith(`2026-${monthStr}`))
+  const prefix = `${tahunTarget}-${monthStr}`;
+
+  const dates = Object.keys(imamData)
+    .filter(key => key.startsWith(prefix))
     .sort();
-  
+
   if (dates.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--text-muted);">
-      Tidak ada data untuk bulan ini
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--text-muted);">
+      Tidak ada data jadwal imam untuk bulan ini
     </td></tr>`;
+    document.getElementById('total-imam').textContent = '0';
     return;
   }
-  
-  let html = '';
-  let totalTerisi = 0;
-  let totalSlot = dates.length * 2;
-  
+
   const dayNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-  
+  let html = '';
+
   dates.forEach((key, index) => {
-    const data = konsumsiData[key] || { slot1: '', slot2: '' };
+    const data = imamData[key];
     const d = new Date(key + 'T00:00:00');
     const dayName = dayNames[d.getDay()];
     const dateStr = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-    
-    const slot1 = data.slot1 || '';
-    const slot2 = data.slot2 || '';
-    const isFull = slot1 && slot2;
-    const isEmpty = !slot1 && !slot2;
-    const isPartial = (slot1 && !slot2) || (!slot1 && slot2);
     const isToday = key === today;
-    
-    if (slot1) totalTerisi++;
-    if (slot2) totalTerisi++;
-    
-    const rowClass = isToday ? 'row-today' : (isFull ? 'row-full' : 'row-empty');
-    
-    const slot1Display = slot1 
-      ? `<span class="slot-filled">${slot1}</span>`
-      : `<span class="slot-empty">Kosong <a href="https://wa.me/6281219041850?text=Assalamu'alaikum%2C%20saya%20ingin%20mendaftar%20slot%201%20untuk%20tanggal%20${key}" target="_blank">daftar</a></span>`;
-    
-    const slot2Display = slot2 
-      ? `<span class="slot-filled">${slot2}</span>`
-      : `<span class="slot-empty">Kosong <a href="https://wa.me/6281219041850?text=Assalamu'alaikum%2C%20saya%20ingin%20mendaftar%20slot%202%20untuk%20tanggal%20${key}" target="_blank">daftar</a></span>`;
-    
-    let statusBadge = '';
-    if (isFull) {
-      statusBadge = `<span class="status-badge-full">✅ Terisi</span>`;
-    } else if (isEmpty) {
-      statusBadge = `<span class="status-badge-empty">⬜ Kosong</span>`;
-    } else {
-      statusBadge = `<span class="status-badge-partial">🟡 1 Slot</span>`;
-    }
-    
+    const cellStyle = 'padding: 0.75rem 1rem; font-size: 12.5px; vertical-align: middle;';
+
     html += `
-      <tr class="${rowClass}">
-        <td style="font-weight:600;color:var(--text-muted);">${index + 1}</td>
-        <td><strong>${dateStr}</strong>${isToday ? ' <span style="background:var(--gold);color:white;padding:2px 12px;border-radius:12px;font-size:10px;font-weight:700;">HARI INI</span>' : ''}</td>
-        <td style="color:var(--text-muted);">${dayName}</td>
-        <td>${slot1Display}</td>
-        <td>${slot2Display}</td>
-        <td style="text-align:center;">${statusBadge}</td>
+      <tr class="${isToday ? 'row-today' : ''}">
+        <td style="${cellStyle} font-weight:600;color:var(--text-muted);">${index + 1}</td>
+        <td style="${cellStyle}"><strong>${dateStr}</strong>${isToday ? ' <span style="background:var(--gold);color:white;padding:2px 10px;border-radius:12px;font-size:10px;font-weight:700;">HARI INI</span>' : ''}</td>
+        <td style="${cellStyle} color:var(--text-muted);">${dayName}</td>
+        <td style="${cellStyle}"><span class="slot-filled">${data.subuh}</span></td>
+        <td style="${cellStyle}"><span class="slot-filled">${data.dzuhur}</span></td>
+        <td style="${cellStyle}"><span class="slot-filled">${data.ashar}</span></td>
+        <td style="${cellStyle}"><span class="slot-filled">${data.maghrib}</span></td>
+        <td style="${cellStyle}"><span class="slot-filled">${data.isya}</span></td>
       </tr>
     `;
   });
-  
+
   tbody.innerHTML = html;
-  document.getElementById('total-terisi').textContent = totalTerisi;
-  document.getElementById('total-slot').textContent = totalSlot;
+  document.getElementById('total-imam').textContent = dates.length;
 }
 
-function filterKonsumsi(bulan) {
+function filterImam(bulan) {
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.classList.remove('active');
     btn.style.background = 'white';
@@ -2134,7 +1974,7 @@ function filterKonsumsi(bulan) {
     activeBtn.style.border = 'none';
     activeBtn.style.boxShadow = '0 4px 12px rgba(45,106,79,0.25)';
   }
-  renderKonsumsi(bulan);
+  renderImam(bulan);
 }
 
 // ===== LOAD =====
@@ -2142,7 +1982,7 @@ window.addEventListener('load', () => {
   loadGallery(); 
   fetchData(); 
   fetchPengajian(); 
-  fetchKonsumsi(); 
+  fetchImam();
 });
 </script>
 </body>
