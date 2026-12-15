@@ -818,7 +818,7 @@
       <li><a href="#beranda">Beranda</a></li>
       <li><a href="#donasi">Donasi</a></li>
       <li><a href="#donatur">Donatur</a></li>
-      <li><a href="#imam">🕌 Jadwal Imam</a></li>
+      <li><a href="#imam">Jadwal Imam</a></li>
       <li><a href="#dokumentasi">Dokumentasi</a></li>
       <li><a href="#tim">Tim</a></li>
     </ul>
@@ -998,7 +998,7 @@
       <p class="section-sub">
         Jadwal imam sholat berjamaah di Musholla An-Nur MPHS.
         <br><br>
-        📅 <strong>Periode: mulai 14 Desember 2026</strong>
+        📅 <strong>Periode: mulai 13 Desember 2026</strong>
       </p>
     </div>
 
@@ -1041,7 +1041,7 @@
     <!-- Info & CTA -->
     <div class="konsumsi-footer animate-in" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.5rem; padding: 1.2rem 1.5rem; background: var(--green-light); border-radius: 16px;">
       <div style="display: flex; align-items: center; gap: 12px;">
-        <span style="font-size: 2rem;">🕌</span>
+        <span style="font-size: 2rem;"></span>
         <div>
           <div style="font-weight: 600; color: var(--green); font-size: 14px;">Total Jadwal: <span id="total-imam">0</span> hari</div>
           <div style="font-size: 12px; color: var(--text-muted);">Jadwal dapat berubah sewaktu-waktu</div>
@@ -1243,7 +1243,7 @@
     <div class="footer-links">
       <h4>Media & Fitur</h4>
       <a href="/quran.html">📖 Al-Quran</a>
-      <a href="/jadwal-sholat.html">🕌 Jadwal Sholat</a>
+      <a href="/jadwal-sholat.html"> Jadwal Sholat</a>
       <a href="/tahlil-doa.html">🤲 Tahlil & Doa</a>
       <a href="/maulid-barzanji.html">📜 Maulid Barzanji</a>
     </div>
@@ -1276,6 +1276,16 @@ const perPage = 10;
 
 let allJadwal = [];
 let upcomingJadwal = [];
+
+// =============================================
+// HELPER TANGGAL (ANTI TIMEZONE BUG)
+// =============================================
+function toDateKey(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
 
 // =============================================
 // DATA JADWAL IMAM SHOLAT 5 WAKTU
@@ -1903,7 +1913,7 @@ function generateImamData() {
   let current = new Date(startDate);
   let idx = 0;
   while (current <= endDate) {
-    const key = current.toISOString().split('T')[0];
+    const key = toDateKey(current); // ✅ FIX: tidak pakai toISOString()
     if (!imamData[key]) {
       imamData[key] = {
         subuh:   DEFAULT_IMAM[idx % DEFAULT_IMAM.length],
@@ -1949,11 +1959,11 @@ function fetchImam() {
               const nums = tgl.match(/\d+/g);
               if (nums && nums.length >= 3) {
                 const d = new Date(parseInt(nums[0]), parseInt(nums[1]), parseInt(nums[2]));
-                dateStr = d.toISOString().split('T')[0];
+                dateStr = toDateKey(d); // ✅ FIX: tidak pakai toISOString()
               }
             } else {
               const d = new Date(tgl);
-              if (!isNaN(d)) dateStr = d.toISOString().split('T')[0];
+              if (!isNaN(d)) dateStr = toDateKey(d); // ✅ FIX
             }
 
             imamData[dateStr] = {
@@ -1983,7 +1993,7 @@ function fetchImam() {
 
 function renderImam(bulan) {
   const tbody = document.getElementById('imam-tbody');
-  const today = new Date().toISOString().split('T')[0];
+  const today = toDateKey(new Date()); // ✅ FIX: konsisten pakai toDateKey
 
   const tahunTarget = (bulan === 12) ? 2026 : 2027;
   const monthStr = String(bulan).padStart(2, '0');
@@ -2017,11 +2027,11 @@ function renderImam(bulan) {
         <td style="${cellStyle} font-weight:600;color:var(--text-muted);">${index + 1}</td>
         <td style="${cellStyle}"><strong>${dateStr}</strong>${isToday ? ' <span style="background:var(--gold);color:white;padding:2px 10px;border-radius:12px;font-size:10px;font-weight:700;">HARI INI</span>' : ''}</td>
         <td style="${cellStyle} color:var(--text-muted);">${dayName}</td>
-        <td style="${cellStyle}"><span class="slot-filled">${data.subuh}</span></td>
-        <td style="${cellStyle}"><span class="slot-filled">${data.dzuhur}</span></td>
-        <td style="${cellStyle}"><span class="slot-filled">${data.ashar}</span></td>
-        <td style="${cellStyle}"><span class="slot-filled">${data.maghrib}</span></td>
-        <td style="${cellStyle}"><span class="slot-filled">${data.isya}</span></td>
+        <td style="${cellStyle}">${data.subuh}</td>
+        <td style="${cellStyle}">${data.dzuhur}</td>
+        <td style="${cellStyle}">${data.ashar}</td>
+        <td style="${cellStyle}">${data.maghrib}</td>
+        <td style="${cellStyle}">${data.isya}</td>
       </tr>
     `;
   });
